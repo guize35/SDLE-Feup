@@ -6,10 +6,15 @@
 
 import time
 import zmq
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--port", type=str, default="5555")
+args = parser.parse_args()
 
 context = zmq.Context()
 socket = context.socket(zmq.REP)
-socket.bind("tcp://*:5555")
+socket.bind(f"tcp://*:{args.port}")
 
 while True:
     #  Wait for next request from client
